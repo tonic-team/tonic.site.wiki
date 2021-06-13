@@ -1,3 +1,5 @@
+# Editing Markdown documents in VS Code
+
 [Visual Studio Code][vscode] (VS Code) is a powerful and flexible but lightweight code and text editor.
 It can be customized to support a wide range of platforms and ecosystems
 in order to strengthen the quality and efficiency of your open source contributions.
@@ -40,30 +42,70 @@ Here you have two options:
   a similar principle as for .gitignore applies here.
 - If this is the first time you open the project, VS Code will ask you to install the recommended extensions for this repository.
   These recommendations are also part of the repo settings. Hit install.
-- Before you proceed, make sure you have the Markdownlint and Prettier extensions installed.
+- Before you proceed, make sure you have the recommended [Prettier][prettier-extension] and [Markdownlint][markdownlint-extension] extensions installed.
   To open the extensions view, go to File menu > preferences > extensions,
-  or press cmd+shift+x. There you should examine the recommended extensions section.
+  or press cmd+shift+x. There you should examine the installed extensions and recommended extensions sections.
+- You should be well prepared now for editing Markdown.
 
 ## Editing files
 
 - Now close the extensions view and open the explorer view (cmd+shift+e).
 - Browse the folders section and open a markdown file you want to edit which doesn't have any local modifications.
   There shouldn't be any warnings or problem messages.
-- Make some changes, e.g. multiple consecutive blank lines, mix list symbols etc.
-- A warning from markdownlint should appear.
+
+### Formatting with Prettier
+
+- [Prettier](prettier.io) is a code formatter that supports many languages, including Markdown.
+  What makes it special is that it is opinionated. It formats code in a determined way which mostly can't be changed or configured.
+  Markdown e.g. allows for different list symbols like star, plus or dash. Prettier puts dashes everywhere.
+  This kind of style flavors have no meaning for the parser, they don't make any difference from the language perspective, but are just a matter of taste.
+  Prettier keeps these taste changes out of the code and thus the git diff remains clean.
+- In this workspace, Prettier is configured to format on save and is used as default formatter for all files.
+- Make some changes, e.g.
+  - multiple consecutive blank lines
+  - add additional space after list symbol
+  - use stars as list symbols
+- Save the document, and the additional white-space will disappear and lists use the dash symbol.
+- You can also use the format command without saving:
+  - Command palette -> Format Document
+  - VS Code also has default [key bindings][vscode-keybindings] for that command
+
+### Linting with Markdownlint
+
+- Prettier is just a code formatter, thus it only makes changes which don't change the meaning.
+  Markdownlint is a linter for Markdown. Linters often do formatting stuff, but at the first place, they should find issues where a change would alter the meaning:
+  - sources of ambiguity, mal-formed coding patterns
+  - semantic issues, accessibility bugs
+  - inconsistencies
+- You should still have opened the Markdown document
+- Make some lintable changes:
+  - Inconsistency: Skip a heading level, e.g., put a h3 after a h1
+  - Accessibility: Create an image without alt text: `![](image.jpg)`
+  - Accessibility: Use emphasis instead of a heading: `**Introduction**`
+  - Ambiguity: Create a bare URL, simply put `http://example.com` somewhere in the document
+  - malformed/mistake: Create a reversed link which is a syntax error: `(malformed link)[malformed.example.com]`
+- One or more warnings from markdownlint should appear.
 - Click the warning or open the problems view (View menu > Problems or cmd+shift+m).
-- The problems view will inform you about the multiple blanks.
+- The problems view will inform you about the introduced issues
 - If you move along the table, the document cursor follows the currently focused problem.
 - You probably get several autofix options hitting “show fixes” for the warning shown in the table:
-  - Fix this violation of MD012/no-multiple-blanks
+  - Fix this violation of MD011/no-reversed-links
   - Fix all supported markdownlint violations in this document
-  - “More information about MD012/no-multiple-blanks” will open the markdownlint docs in your browser
+  - “More information about MD011/no-reversed-links” will open the markdownlint docs in your browser
     where you can read more about the rule that triggered the problem.
 - Sometimes there are no autofix options and a violation must be fixed manually.
 - Make your changes and if a problem occurs, fix itmanually or via autofix option.
-- Probably you are now ready to commit, push, and create a PR.
 
+## Conclusion
+
+- You can open a project in VS Code
+- You can format and lint a document
+- Probably you are now ready to contribute.
+
+[prettier-extension]: https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+[markdownlint-extension]: https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint
 [vscode]: http://code.visualstudio.com
 [vscode-download]: https://code.visualstudio.com/Download
+[vscode-keybindings]: https://code.visualstudio.com/docs/getstarted/keybindings#_keyboard-shortcuts-reference
 [vscode-setup]: https://code.visualstudio.com/docs/setup/setup-overview
 [vscode-vc]: https://code.visualstudio.com/Docs/editor/versioncontrol
