@@ -1,5 +1,3 @@
-# Editing Markdown documents in VS Code
-
 [Visual Studio Code][vscode] (VS Code) is a powerful and flexible but lightweight code and text editor.
 It can be customized to support a wide range of platforms and ecosystems
 in order to strengthen the quality and efficiency of your open source contributions.
